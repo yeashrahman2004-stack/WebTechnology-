@@ -203,7 +203,7 @@ function validatePassword() {
 // Confirm Password Validation
 function validateConfirmPassword() {
     const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
 
     if (confirmPassword === "") {
         document.getElementById("confirmPasswordError").innerHTML =
@@ -291,9 +291,7 @@ password.addEventListener("keyup", function() {
 
 
 // Form Submit Event
-adminForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
+adminForm.addEventListener("submit", function() {
 
     let result = true;
 
@@ -310,21 +308,10 @@ adminForm.addEventListener("submit", function(event) {
     if (!validateAdminId()) result = false;
     if (!validateTerms()) result = false;
 
-    if (result == true) {
-
-        document.getElementById("formMessage").style.color = "green";
-
-        document.getElementById("formMessage").innerHTML =
-            "Admin Registration Successful!";
-
-    }
-    else {
-
+    if (result == false) {
         document.getElementById("formMessage").style.color = "red";
-
         document.getElementById("formMessage").innerHTML =
             "Please correct the errors above.";
-
     }
 
 });

@@ -98,9 +98,7 @@ category.addEventListener("change", validateCategory);
 
 
 // Form Submit Event
-loginForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
+loginForm.addEventListener("submit", function() {
 
     let result = true;
 
@@ -116,22 +114,10 @@ loginForm.addEventListener("submit", function(event) {
         result = false;
     }
 
-    if (result == true) {
-
-        document.getElementById("loginMessage").style.color = "green";
-
-        document.getElementById("loginMessage").innerHTML =
-            "Login validation successful!";
-
-    }
-
-    else {
-
+    if (result == false) {
         document.getElementById("loginMessage").style.color = "red";
-
         document.getElementById("loginMessage").innerHTML =
             "Please correct the errors above.";
-
     }
 
 });
