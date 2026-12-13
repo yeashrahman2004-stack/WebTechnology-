@@ -51,7 +51,7 @@ form {
     border-radius: 12px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
-form p {
+form span p {
     color: red;
     font-size: 13px;
     margin-top: 3px;

@@ -1,3 +1,4 @@
+<?php include "../Control/coordinatorRegistration_control.php" ; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -12,21 +13,21 @@
     </header>
 
     <main>
-        <form method="post" onsubmit="return myVal()">
+        <form action="" method="post" enctype="multipart/form-data" novalidate>
             <fieldset>
                 <legend>Personal and University Information</legend>
 
                     <label for="fullName">Full Name:</label><br>
-                    <input type="text" id="fullName" name="fullName" ><p id="fullNameError"></p>
+                    <input type="text" id="fullName" name="fullName" ><span><p><?php echo $nameError; ?></p></span>
                
                     <label for="studentId">Student ID:</label><br>
-                    <input type="text" id="studentId" name="studentId" ><p id="studentIdError"></p>
+                    <input type="text" id="studentId" name="studentId" ><span><p><?php echo $studentIdError; ?></p></span>
                 
                     <label for="email">University Email:</label><br>
-                    <input type="email" id="email" name="email"><p id="emailError"></p>
+                    <input type="email" id="email" name="email"><span><p> <?php echo $emailError; ?> </p></span>
                 
                     <label for="phone">Phone Number:</label><br>
-                    <input type="tel" id="phone" name="phone" ><p id="phoneError"></p>
+                    <input type="tel" id="phone" name="phone" ><span><p><?php echo $phoneError; ?></p></span>
                 
                     <label for="department">Department:</label><br>
                     <select id="department" name="department">
@@ -36,11 +37,11 @@
                         <option value="bba">Business Administration</option>
                         <option value="architecture">Architecture</option>
                         <option value="english">English</option>
-                        <option value="other">Other</option>
-                    </select><p id="departmentError"></p>
+            
+                    </select><span><p><?php echo $departmentError; ?></p></span>
                 
                     <label for="organization">Club / Organization:</label><br>
-                    <input type="text" id="organization" name="organization"><p id="organizationError"></p>
+                    <input type="text" id="organization" name="organization"><span><p><?php echo $organizationError; ?></p></span>
                 
                     <label for="position">Role:</label><br>
                     <select id="position" name="position">
@@ -48,21 +49,21 @@
                         <option value="event-coordinator">Event Coordinator</option>
                         <option value="assistant-coordinator">Assistant Event Coordinator</option>
                         <option value="event-manager">Event Manager</option>
-                    </select><p id="positionError"></p>
+                    </select><span><p><?php echo $positionError; ?></p></span>
                 
                     <label for="password">Password:</label><br>
-                    <input type="password" id="password" name="password"><p id="passwordError"></p>
+                    <input type="password" id="password" name="password"><span><p><?php echo $passwordError; ?></p></span>
                 
-                    <label for="confirmPassword">Confirm Password:</label><br>
-                    <input type="password" id="confirmPassword" name="confirmPassword"><p id="confirmPasswordError"></p>
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword"><span><p ><?php echo $confirmPasswordError; ?></p></span>
             </fieldset>
 
                 <input type="checkbox" id="confirmInfo" name="confirmInfo">
                 <label for="confirmInfo">I confirm that the information provided is accurate.</label>
-                <p id="confirmInfoError"></p>
+               <span> <p><?php echo $confirmInfoError; ?></p></span>
            
 
-            <button type="submit">Create Account</button>
+            <button type="submit" name="submit">Create Account</button>
             <button type="reset">Clear Form</button>
         </form>
 
