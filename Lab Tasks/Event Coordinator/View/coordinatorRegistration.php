@@ -40,8 +40,18 @@
             
                     </select><span><p><?php echo $departmentError; ?></p></span>
                 
-                    <label for="organization">Club / Organization:</label><br>
-                    <input type="text" id="organization" name="organization"><span><p><?php echo $organizationError; ?></p></span>
+                    <label for="club">Club:</label><br>
+                    <select id="club" name="club">
+                        <option value="">Select club</option>
+                        <option value="aiub_computer_club">AIUB Computer Club</option>
+                        <option value="english_club">English club</option>
+                        <option value="aiub_performing_arts_club">AIUB Performing Arts Club</option>
+                        <option value="aiub_photography_club">AIUB Photography Club</option>
+                        <option value="aiub_social_welfare_club">AIUB Social Welfare Club</option>
+                        <option value="aiub_debate_club">AIUB Debate Club</option>
+                        <option value="aiub_business_club">AIUB Business Club</option>
+            
+                    </select><span><p><?php echo $clubError; ?></p></span>
                 
                     <label for="position">Role:</label><br>
                     <select id="position" name="position">

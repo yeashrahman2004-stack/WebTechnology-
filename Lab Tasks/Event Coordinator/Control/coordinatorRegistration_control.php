@@ -1,6 +1,9 @@
 <?php
+require_once "../model/db.php";
+session_start();
+
 $nameError=$studentIdError=$emailError=$phoneError=$departmentError=
-$organizationError=$positionError=$passwordError=$confirmPasswordError=$confirmInfoError=$hasError="";
+$clubError=$positionError=$passwordError=$confirmPasswordError=$confirmInfoError=$hasError="";
 
 if(isset($_POST["submit"])){
     $fullName=trim($_POST["fullName"] ?? "");
@@ -8,13 +11,13 @@ if(isset($_POST["submit"])){
     $email=trim($_POST["email"] ?? "");
     $phone= trim($_POST["phone"] ?? "");
     $department=$_POST["department"] ?? "";
-    $organization=trim($_POST["organization"] ?? "");
+    $club=trim($_POST["club"] ?? "");
     $position=$_POST["position"] ?? "";
     $password=$_POST["password"] ?? "";
     $confirmPassword=$_POST["confirmPassword"] ?? "";
 
     /*name validation */
-
+    
     if(empty($fullName)){
         $nameError="Please enter a name!";
         $hasError=1;
@@ -30,7 +33,7 @@ if(isset($_POST["submit"])){
         $studentIdError="Please enter a ID";
         $hasError=1;
     }
-    elseif(!preg_match("/^\d{2}-\d{5}-\d$/",$ID)){
+    elseif(!preg_match("/^\d{2}-\d{5}-\d{1}$/",$ID)){
         $studentIdError = "The student must be in this format XX-XXXXX-X";
         $hasError=1;
     }
@@ -52,9 +55,13 @@ if(isset($_POST["submit"])){
         $phoneError="Please enter phone number";
         $hasError=1;
     }
-    elseif (!preg_match("/^[0-9]{11}$/", $phone)) {
-        $phoneError = "Phone number must contain exactly 11 digits.";
-        $hasError=1;
+    elseif(!ctype_digit($phone)){
+    $phoneError = "Phone number must contain only digits.";
+    $hasError = 1;
+    }
+    elseif(strlen($phone) != 11){
+    $phoneError = "Phone number must contain exactly 11 digits.";
+    $hasError = 1;
     }
 
     /*department validation */
@@ -70,8 +77,12 @@ if(isset($_POST["submit"])){
 
     /*organization validation */
 
-     if(empty($organization)){
-        $organizationError="Please select an organization";
+    if(empty($club)){
+        $clubError="Please select a department";
+        $hasError=1;
+    }
+    elseif (!in_array($club, ["aiub_computer_club", "aiub_performing_arts_club", "aiub_photography_club", "aiub_social_welfare_club", "aiub_debate_club", "aiub_business_club","english_club"], true)) {
+        $clubError = "Invalid department selection.";
         $hasError=1;
     }
    
@@ -83,7 +94,7 @@ if(isset($_POST["submit"])){
         $hasError=1;
     }
      elseif (!in_array($position, ["event-coordinator", "assistant-coordinator", "event-manager"], true)) {
-        $positionError = "Invalid department selection.";
+        $positionError = "Invalid role selection.";
         $hasError=1;
     }
     
@@ -116,10 +127,22 @@ if(isset($_POST["submit"])){
 
 
     if(empty($hasError)){
-        header("Location: ../view/submitted.php");
+
+    $mydb = new mydb();
+    $connobj= $mydb->openConn();
+   if( $mydb->insertUser($connobj, "users", $fullName,$ID,$email,
+    $phone, $department,$club,$position, password_hash($password, PASSWORD_DEFAULT),))
+    {
+        $mydb->closeConn($connobj);
+    header("Location: ../view/login.php");
+    exit();
+    }
+    else{
+       echo $connobj->error;
     }
 
-
+      
+    } 
 }
 
 

@@ -1,0 +1,154 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background-color: #243b55;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+main {
+    width: 550px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+legend {
+    font-size: 20px;
+    font-weight: bold;
+    color: #243b55;
+    padding: 0 10px;
+}
+
+label {
+    display: inline-block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #243b55;
+}
+
+button {
+    padding: 12px 20px;
+    margin-top: 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #243b55;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #365779;
+}
+
+button[type="reset"] {
+    background-color: #777;
+}
+
+button[type="reset"]:hover {
+    background-color: #555;
+}
+.section-bars {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.section-bars input[type="submit"] {
+    width: 80px;
+    padding: 10px;
+    background-color: #3498db;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.event-cards {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.event-info {
+    width: 100%;
+}
+
+.event-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.event-actions a {
+    display: flex;
+    text-decoration: none;
+}
+
+.edit {
+    display: inline-block;
+    padding: 8px 25px;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button.delete {
+    padding: 8px 25px;
+    background-color: #fde8e8;
+    color: #dc3545;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 0;
+}
