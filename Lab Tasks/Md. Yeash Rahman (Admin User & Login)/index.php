@@ -1,4 +1,5 @@
 <?php
-header("Location: views/login.php");
+
+header ("Location: view/home.php");
 exit();
 ?>

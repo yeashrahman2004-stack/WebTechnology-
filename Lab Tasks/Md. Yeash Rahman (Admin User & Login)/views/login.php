@@ -1,14 +1,14 @@
- <?php include "../controllers/login_control.php"; ?>
+<?php include "../control/login_control.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>CampusHub</title>
-    <link rel="stylesheet" href="../CSS/login.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
 
     <center>
-        <img src="../images/22.webp" alt="CampusHub Logo" width="400">
+        <img src="../images/logo.webp" alt="CampusHub Logo" width="400">
         <br><br>
 
         <h4>Welcome!</h4>
@@ -58,7 +58,8 @@
 
             <br>
 
-            <input type="checkbox" id="remember" name="remember">
+            <input type="checkbox" id="remember" name="remember"
+            <?php if (isset($_COOKIE["remember_username"])) echo "checked"; ?>>
             <label for="remember">Remember Me</label>
 
         </center>
@@ -71,9 +72,11 @@
 
         <center>
             <p id="loginMessage"></p>
+            <p class="error"><?php echo htmlspecialchars($loginError); ?></p>
+            <p style="color: green;"><?php echo htmlspecialchars($loginNotice); ?></p>
 
             <p>Forgot Your Password?</p>
-            <a href="#">Reset Password</a>
+            <a href="forgotpassword.php">Reset Password</a>
 
             <p>Don't Have an Account?</p>
             <a href="AdminRegistration.php">Admin Registration</a>
@@ -81,7 +84,7 @@
 
     </form>
 
-    <script src="../JavaScript/login.js"></script>
+    <script src="../js/login.js"></script>
 
 </body>
 </html>

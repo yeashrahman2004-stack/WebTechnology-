@@ -1,0 +1,107 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e3a8a;
+    color: white;
+    padding: 20px 30px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 40px 20px;
+}
+
+.registration-box {
+    max-width: 620px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: white;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.registration-box img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.registration-box h2 {
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+.user-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.user-option {
+    flex: 1 1 45%;
+    min-width: 165px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+    padding: 20px 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a.user-option:hover {
+    background-color: #12a5d5;
+}
+
+button.user-option:disabled {
+    background-color: #e7edf4;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+.registration-box p a {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+    .registration-box {
+        padding: 22px;
+    }
+
+    .user-option {
+        flex-basis: 100%;
+    }
+}

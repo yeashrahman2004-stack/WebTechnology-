@@ -1,9 +1,9 @@
-<?php include "../controllers/AdminRegistration_control.php"; ?>
+<?php include "../control/AdminRegistration_control.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Admin Registration Form</title>
-    <link rel="stylesheet" href="../CSS/AdminRegistration.css">
+    <link rel="stylesheet" href="../css/AdminRegistration.css">
 </head>
 <body>
 
@@ -150,11 +150,12 @@
             <button type="submit" id="submit" name="submit" value="Register">Submit</button>
             <button type="reset" id="reset">Reset</button>
             <p id="formMessage"></p>
+            <p class="error"><?php echo $registrationError; ?></p>
         </center>
 
     </form>
 
-    <script src="../JavaScript/AdminRegistration.js"></script>
+    <script src="../js/AdminRegistration.js"></script>
 
 </body>
 </html>

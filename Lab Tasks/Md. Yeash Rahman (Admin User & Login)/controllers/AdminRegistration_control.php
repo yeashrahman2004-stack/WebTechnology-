@@ -1,4 +1,10 @@
+
+
 <?php
+include "../model/db.php";
+
+$registrationError = "";
+
 $nameError = $emailError = $phoneError = $ageError = "";
 $genderError = $uniIdError = $deptError = $roleError = "";
 $passwordError = $confirmPasswordError = $adminIdError = "";
@@ -131,8 +137,49 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($hasError)) {
-        header("Location: ../views/submit.php?form=admin");
-        exit();
+
+    $mydb = new mydb();
+    $conobj = $mydb->openConn();
+
+    $result = $mydb->checkDuplicateUser(
+        $conobj, $email, $uni_id, $admin_id
+    );
+
+    if ($result->num_rows > 0) {
+
+        $registrationError =
+            "Email, University ID or Admin ID already exists.";
+
+    } else {
+
+        $result = $mydb->insertUser(
+            $conobj,
+            $name,
+            $email,
+            $phone,
+            $age,
+            $gender,
+            $uni_id,
+            $dept,
+            $role,
+            password_hash($password, PASSWORD_DEFAULT),
+            $admin_id
+        );
+
+        if ($result) {
+
+            $mydb->closeConn($conobj);
+
+            header("Location: ../view/submit.php?form=admin");
+            exit();
+
+        } else {
+
+            $registrationError = "Registration failed.";
+        }
     }
+
+    $mydb->closeConn($conobj);
+}
 }
 ?>
